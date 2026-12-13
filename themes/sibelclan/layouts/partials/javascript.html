@@ -14,21 +14,3 @@
 <script src="/assets/js/scroll.js"></script>
 <script src="/assets/js/redirect.js"></script>
 <script src="/assets/js/reveal.js"></script>
-
-<!-- Metricool -->
-{{ if eq (getenv "HUGO_ENV") "production" }}
-<script>
-  function loadScript(a) {
-    var b = document.getElementsByTagName("head")[0],
-      c = document.createElement("script");
-    (c.type = "text/javascript"),
-      (c.src = "https://tracker.metricool.com/resources/be.js"),
-      (c.onreadystatechange = a),
-      (c.onload = a),
-      b.appendChild(c);
-  }
-  loadScript(function () {
-    beTracker.t({ hash: "45d30dfb71957d625ad900e4772a2d6a" });
-  });
-</script>
-{{ end }}
