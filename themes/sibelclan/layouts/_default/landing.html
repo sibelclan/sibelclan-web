@@ -1,8 +1,6 @@
 <!doctype html>
 <html lang="es">
 <head>
-    {{- partial "gtm_head.html" . -}}
-
     <meta charset="utf-8">
     <title>{{ .Title }} | {{ .Site.Title }}</title>
     {{ if or .IsPage .IsHome }}<link rel="canonical" href="{{ .Permalink }}">{{ end }}
@@ -24,10 +22,6 @@
     {{ if .Params.hidden }}
     <meta name="robots" content="noindex, nofollow" /> 
     {{ end }}
-
-    {{- partial "scripts/metapixel.html" . -}}
-    {{- partial "scripts/clarity.html" . -}}
-    {{- partial "scripts/metricool.html" . -}}
 
   <style>
     :root {
@@ -56,6 +50,12 @@
       align-items: center;
       justify-content: center;
       padding: 24px 16px;
+    }
+
+    .cookie-settings {
+      margin: 32px 0 0;
+      font-size: 13px;
+      color: var(--muted);
     }
 
     main {
@@ -174,6 +174,8 @@
         Escuchar en Spotify
       </a>
     </nav>
+
+    <p class="cookie-settings"><button type="button" class="sc-cookies-open" data-cookies="open">Configurar cookies</button></p>
   </main>
 
   <script>
@@ -217,5 +219,7 @@
       return false;
     }
   </script>
+  {{- partial "tracking.html" . -}}
+  {{- partial "cookieconsent.html" . -}}
 </body>
 </html>

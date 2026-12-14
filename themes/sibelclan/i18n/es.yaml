@@ -39,6 +39,8 @@ linkcookiepolicy:
   other: Política de cookies
 linkprivacypolicy:
   other: Política de privacidad
+linkcookiesettings:
+  other: Configurar cookies
 
 # Home
 hometagline:

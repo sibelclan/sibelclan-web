@@ -11,13 +11,13 @@ Pequeños archivos que el sitio o sus proveedores guardan en tu dispositivo para
 
 ## Cómo gestionarlas
 
-Al entrar verás un banner donde puedes aceptar el uso de cookies. Puedes cambiar tu decisión borrando las cookies del sitio en tu navegador. Las cookies técnicas no necesitan consentimiento.
+Al entrar verás un banner donde puedes aceptar o rechazar las cookies de medición y de publicidad, o elegirlas por separado en «Configurar». Hasta que aceptes, no se cargan. Puedes cambiar tu decisión cuando quieras desde «Configurar cookies», al pie de cada página. Las cookies técnicas no necesitan consentimiento.
 
 ## Cookies que usa el sitio
 
 | Proveedor | Tipo | Finalidad | Consentimiento |
 |---|---|---|---|
-| Osano Cookie Consent | Técnica | Recordar tu elección sobre las cookies | No |
+| Sibelclan (`sibelclan_consent`, 6 meses) | Técnica | Recordar tu elección sobre las cookies | No |
 | Google Tag Manager | Analítica | Cargar y gestionar etiquetas de medición | Sí |
 | Microsoft Clarity | Analítica | Mapas de calor y grabaciones anónimas de uso | Sí |
 | Metricool | Analítica | Medición de tráfico y redes | Sí |

@@ -8,7 +8,8 @@
         <p>
           <a href="{{ "/legal/legal-notice/" | relLangURL }}">{{ i18n "linklegal" }}</a> |
           <a href="{{ "/legal/cookie-policy/" | relLangURL }}">{{ i18n "linkcookiepolicy" }}</a> |
-          <a href="{{ "/legal/privacy-policy/" | relLangURL }}">{{ i18n "linkprivacypolicy" }}</a>
+          <a href="{{ "/legal/privacy-policy/" | relLangURL }}">{{ i18n "linkprivacypolicy" }}</a> |
+          <button type="button" class="sc-cookies-open" data-cookies="open">{{ i18n "linkcookiesettings" }}</button>
         </p>
         {{- block "footer-links" . }}{{- end }}
       </div>

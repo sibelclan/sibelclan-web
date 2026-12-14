@@ -39,6 +39,8 @@ linkcookiepolicy:
   other: Cookie policy
 linkprivacypolicy:
   other: Privacy policy
+linkcookiesettings:
+  other: Cookie settings
 
 # Home
 hometagline:

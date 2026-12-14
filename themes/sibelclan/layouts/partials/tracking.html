@@ -1,0 +1,12 @@
+{{- /* Scripts de analítica y publicidad. Nada de esto se ejecuta hasta que hay consentimiento:
+       consent.js activa cada <template> según su categoría (mismo patrón que exeal.es). */ -}}
+{{- if eq (getenv "HUGO_ENV") "production" }}
+<template data-consent="medicion">
+{{- partial "scripts/gtm.html" . -}}
+{{- partial "scripts/clarity.html" . -}}
+{{- partial "scripts/metricool.html" . -}}
+</template>
+<template data-consent="publicidad">
+{{- partial "scripts/metapixel.html" . -}}
+</template>
+{{- end }}

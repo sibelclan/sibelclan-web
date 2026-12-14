@@ -1,21 +1,65 @@
-<script src="https://cdn.jsdelivr.net/npm/cookieconsent@3/build/cookieconsent.min.js" data-cfasync="false"></script>
-<script>
-window.cookieconsent.initialise({
-  "palette": {
-    "popup": {
-      "background": "#12121a",
-      "text": "#e8e8ee"
-    },
-    "button": {
-      "background": "#ff2e4d",
-      "text": "#ffffff"
-    }
-  },
-  "content": {
-    "message": "Este sitio web utiliza cookies propias y de terceros para obtener estadísticas sobre los hábitos de navegación del usuario, mejorar su experiencia y permitirle compartir contenidos en redes sociales.",
-    "dismiss": "Aceptar",
-    "link": "Puede encontrar toda la información en nuestra Política de Cookies.",
-    "href": "{{ "/legal/cookie-policy/" | relLangURL }}"
-  }
-});
-</script>
+{{- /* Banner de cookies (mismo patrón que exeal.es). La lógica está en consent.js; los scripts que dependen de ella, en tracking.html.
+       Parámetros: la página, o un dict con "page" y "lang" para forzar el idioma (las landings en inglés cuelgan del idioma es). */ -}}
+{{- $page := . -}}
+{{- $lang := "" -}}
+{{- if reflect.IsMap . }}{{ $page = .page }}{{ $lang = .lang }}{{ end -}}
+{{- if not $lang }}{{ $lang = $page.Language.Lang }}{{ end -}}
+{{- $texts := dict
+  "es" (dict
+    "title" "Cookies"
+    "message" "Usamos cookies propias, necesarias para que la web funcione, y, solo si las aceptas, de medición (Google, Microsoft Clarity, Metricool) y de publicidad (Meta)."
+    "policy" "Política de cookies"
+    "reject" "Rechazar"
+    "accept" "Aceptar"
+    "configure" "Configurar"
+    "necessary" "Necesarias"
+    "measurement" "Medición (Google, Microsoft Clarity, Metricool)"
+    "advertising" "Publicidad (Meta)"
+    "save" "Guardar")
+  "en" (dict
+    "title" "Cookies"
+    "message" "We use our own cookies, needed for the site to work, and, only if you accept them, measurement cookies (Google, Microsoft Clarity, Metricool) and advertising cookies (Meta)."
+    "policy" "Cookie policy"
+    "reject" "Reject"
+    "accept" "Accept"
+    "configure" "Settings"
+    "necessary" "Necessary"
+    "measurement" "Measurement (Google, Microsoft Clarity, Metricool)"
+    "advertising" "Advertising (Meta)"
+    "save" "Save")
+-}}
+{{- $t := index $texts (cond (eq $lang "en") "en" "es") -}}
+{{- $policy := cond (eq $lang "en") "en/legal/cookie-policy/" "legal/cookie-policy/" | relURL -}}
+<style>
+  .sc-cookies{position:fixed;z-index:2147483000;left:1rem;right:1rem;bottom:1rem;max-width:34rem;margin:0 auto;padding:1.25rem;background:#12121a;color:#e8e8ee;border:1px solid rgba(255,255,255,.15);border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.5);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;text-align:left}
+  .sc-cookies[hidden]{display:none}
+  .sc-cookies h2{margin:0 0 .5rem;font-size:1.1rem;font-weight:700;color:#fff}
+  .sc-cookies p{margin:0 0 1rem}
+  .sc-cookies a{color:#ff2e4d;text-decoration:underline}
+  .sc-cookies__actions{display:flex;gap:.75rem;flex-wrap:wrap}
+  .sc-cookies__button{flex:1 1 8rem;padding:.6rem 1rem;border:2px solid #ff2e4d;border-radius:4px;background:#ff2e4d;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+  .sc-cookies__button:hover,.sc-cookies__button:focus-visible{background:#e0203d;border-color:#e0203d}
+  .sc-cookies details{margin-top:1rem}
+  .sc-cookies summary{cursor:pointer;text-decoration:underline}
+  .sc-cookies label{display:flex;gap:.5rem;align-items:center;margin:.5rem 0;font-weight:400}
+  .sc-cookies details .sc-cookies__button{margin-top:.5rem;flex:none}
+  .sc-cookies-open{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+</style>
+<aside class="sc-cookies" id="cookies" aria-label="Cookies" lang="{{ $lang }}" hidden>
+  <form>
+    <h2>{{ $t.title }}</h2>
+    <p>{{ $t.message }} <a href="{{ $policy }}">{{ $t.policy }}</a></p>
+    <div class="sc-cookies__actions">
+      <button type="button" class="sc-cookies__button" data-cookies="none">{{ $t.reject }}</button>
+      <button type="button" class="sc-cookies__button" data-cookies="all">{{ $t.accept }}</button>
+    </div>
+    <details>
+      <summary>{{ $t.configure }}</summary>
+      <label><input type="checkbox" checked disabled> {{ $t.necessary }}</label>
+      <label><input type="checkbox" name="medicion"> {{ $t.measurement }}</label>
+      <label><input type="checkbox" name="publicidad"> {{ $t.advertising }}</label>
+      <button type="submit" class="sc-cookies__button">{{ $t.save }}</button>
+    </details>
+  </form>
+</aside>
+<script src="{{ "assets/js/consent.js" | relURL }}"></script>
