@@ -9,7 +9,6 @@
   {{ end }}
 
   <body>
-    {{- partial "gtm_body.html" . -}}
     <nav class="dark navbar navbar-expand-lg navbar-dark navbar-shrink">
       <div class="container">
         <a href="{{ "/" | relLangURL }}" class="navbar-brand">
@@ -30,6 +29,7 @@
     {{- partial "footer.html" . -}}
 
     {{- partial "javascript.html" . -}}
+    {{- partial "tracking.html" . -}}
     {{- partial "cookieconsent.html" . -}}
 
   </body>
